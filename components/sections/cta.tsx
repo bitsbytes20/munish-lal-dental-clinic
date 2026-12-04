@@ -1,6 +1,6 @@
 import { CalendarDays, Phone } from "lucide-react";
 import Container from "@/components/ui/container";
-
+import { phoneLink } from "@/data/clinic";
 export default function CTA() {
   return (
     <section className="bg-white py-16 md:py-24 lg:py-28">
@@ -32,9 +32,9 @@ export default function CTA() {
             </a>
 
             <a
-              href="tel:+919058781243"
-              className="inline-flex items-center justify-center gap-3 rounded-full border border-white/40 px-8 py-4 font-semibold text-white transition-all duration-300 hover:bg-white hover:text-teal-700"
-            >
+  href={phoneLink}
+  className="inline-flex items-center justify-center gap-3 rounded-full border border-white/40 px-8 py-4 font-semibold text-white transition-all duration-300 hover:bg-white hover:text-teal-700"
+>
               <Phone size={20} />
               Call Now
             </a>

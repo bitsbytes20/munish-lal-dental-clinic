@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Phone, Calendar, Star, ArrowUpRight } from "lucide-react";
+import { Phone, Calendar, ArrowUpRight } from "lucide-react";
 
 import Container from "@/components/ui/container";
 import { clinic, phoneLink } from "@/data/clinic";
@@ -22,8 +22,8 @@ export default function Hero() {
 
             <p className="mt-5 max-w-md text-base leading-7 text-slate-600 sm:mt-6 sm:text-lg sm:leading-8">
               {clinic.doctor.name} and team provide gentle, modern dental care
-              for every member of your family &mdash; built on two decades of
-              trust.
+              for every member of your family, with a focus on comfort and
+              personalized treatment.
             </p>
 
             <div className="mt-8 flex flex-wrap items-center gap-3 sm:mt-10 sm:gap-4">
@@ -58,7 +58,9 @@ export default function Hero() {
                   <p className="text-xl font-bold tabular-nums text-slate-900 sm:text-3xl">
                     {stat.value}
                   </p>
-                  <p className="mt-1 text-xs leading-snug text-slate-600 sm:text-sm">{stat.label}</p>
+                  <p className="mt-1 text-xs leading-snug text-slate-600 sm:text-sm">
+                    {stat.label}
+                  </p>
                 </div>
               ))}
             </div>
@@ -76,18 +78,6 @@ export default function Hero() {
                   className="h-full w-full object-cover"
                   priority
                 />
-              </div>
-
-              {/* Rating badge */}
-              <div className="absolute -right-2 top-5 flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 shadow-lg ring-1 ring-slate-200 sm:-right-4 sm:top-7 sm:px-3.5 sm:py-2">
-                <div className="flex text-amber-400">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} size={11} fill="currentColor" strokeWidth={0} />
-                  ))}
-                </div>
-                <span className="text-xs font-semibold text-slate-900">
-                  {clinic.stats.find((s) => s.label === "Average rating")?.value ?? "4.9"}
-                </span>
               </div>
             </div>
 

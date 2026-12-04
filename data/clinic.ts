@@ -1,101 +1,99 @@
-
 /**
  * ---------------------------------------------------------------------
  * CLINIC CONFIG — single source of truth
  * ---------------------------------------------------------------------
- * This is the ONLY file you should need to edit when reusing this
- * website for a different clinic. Update the values below and every
- * page/component that imports from "@/data/clinic" will update with it.
+ * Client configuration for Dr. Swatantra's Dental Care, Moradabad.
+ * The clinic address, public clinic number and listed hours were found
+ * in public clinic/business listings. Confirm them with the clinic before
+ * the site goes live because directory information can change.
  *
- * Things you'll typically change per client:
- *  - name / shortName / tagline
- *  - doctor name, qualification, photo
- *  - phone number, whatsapp number, email
- *  - address lines, Google Maps link + embed
- *  - working hours
- *  - stats shown in the hero section
- *
- * Photo:
- *  - Put the doctor's photo in /public/images/ (e.g. /public/images/doctor.jpg)
- *  - Then update `doctor.photo` below to match the file name.
+ * Logo intentionally remains the existing /images/logo.png.
+ * Replace /public/images/doctor.png with an approved photo of
+ * Dr. Swatantra Agarwal before deployment; do not reuse the previous
+ * clinic's doctor photograph.
  * ---------------------------------------------------------------------
  */
- 
-export const clinic = {
 
+export const clinic = {
   branding: {
-  logo: "/images/logo.png",
-},
+    logo: "/images/logo.png",
+  },
+
   // Shown in the navbar logo, WhatsApp messages, and appointment card
-  name: "Dr. Shubhra Dental Care",
- 
+  name: "Dr. Swatantra's Dental Care",
+
   // Short version used in the navbar logo (top line)
-  shortName: "Dr. Shubhra",
- 
+  shortName: "Dr. Swatantra",
+
   // Small subtitle under the short name in the navbar
   tagline: "Dental Care",
- 
+
   // Badge text shown above the hero heading
-  locationTagline: "Bareilly · General & Cosmetic Dentistry",
- 
+  locationTagline: "Moradabad · Dental Implants & Prosthodontics",
+
   doctor: {
-    name: "Dr. Shubhra Tripathi",
-    qualification: "BDS, MDS General & Cosmetic Dentistry",
-    // Path relative to /public
+    name: "Dr. Swatantra Agarwal",
+    qualification: "MDS – Prosthodontics (Crown & Bridge)",
+    // Keep this path so the component continues to work; replace the image
+    // at this path with the new doctor's approved photograph.
     photo: "/images/doctor.png",
-    photoAlt: "Dr. Shubhra at the clinic",
+    photoAlt: "Dr. Swatantra Agarwal",
   },
- 
+
   contact: {
-    // What visitors see on the page
-    phoneDisplay: "+91 90587 81243",
+    // Clinic number published in business listings; confirm before launch.
+    phoneDisplay: "+91 97617 17179",
     // Digits only, no +, no spaces — used to build tel:/wa.me links
-    phoneDigits: "919058781243",
-    email: "bitsbytes2006@gmail.com",
+    phoneDigits: "919761717179",
+    // No clinic email address could be verified in the public listings.
+    email: "",
   },
- 
+
   address: {
-   lines: [
-  "A-24, Deen Dayal Puram",
-  "Bareilly",
-  "Uttar Pradesh 243122",
-],
-    // "Get Directions" button link
-   mapsLink:
-  "https://www.google.com/maps/dir//Dr.+Shubhra's+Dental+Clinic+%26+Implant+center,+A+24,+Deen+Dayal+Puram,+Bareilly,+Uttar+Pradesh+243122/@28.3188041,79.4141207,14z/data=!3m1!4b1!4m8!4m7!1m0!1m5!1m1!1s0x39a007e27569cb39:0xefdf2e333831ddb0!2m2!1d79.4311948!2d28.3802266?entry=ttu&g_ep=EgoyMDI2MDYyOS4wIKXMDSoASAFQAw%3D%3D",
-    // Used for the embedded map iframe on the Contact section
-  mapsEmbedSrc:
-  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3510.29252826674!2d79.42861451121622!3d28.38023129539207!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39a007e27569cb39%3A0xefdf2e333831ddb0!2sDr.%20Shubhra%27s%20Dental%20Clinic%20%26%20Implant%20center!5e0!3m2!1sen!2sin!4v1783445035459!5m2!1sen!2sin",
+    lines: [
+      "Gate No. 1, Opp. Reserve Police Line",
+      "Shanker Vihar Colony, Civil Lines",
+      "Near Titus School, Moradabad",
+      "Uttar Pradesh 244001",
+    ],
+    // Google Maps directions link for the Moradabad clinic listing
+    mapsLink:
+      "https://www.google.com/maps/dir/?api=1&destination=Dr+Swatantra%27s+Dental+Care%2C+Opposite+Police+Line+Gate+No.+1%2C+Near+Titus+School%2C+Civil+Lines%2C+Moradabad+244001%2C+Moradabad%2C+244001",
+    // Google Maps embed link for the Moradabad clinic listing
+    mapsEmbedSrc:
+      "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1sDr+Swatantra's+Dental+Care,+Opposite+Police+Line+Gate+No.+1,+Near+Titus+School,+Civil+Lines,+Moradabad+244001,+Moradabad",
   },
- 
+
   hours: {
     days: "Monday – Saturday",
-    morning: "10:00 AM – 1:00 PM",
-    evening: "3:00 PM – 8:30 PM",
-    closedNote: "Sunday : Closed",
+    morning: "10:00 AM – 2:00 PM",
+    evening: "5:00 PM – 8:00 PM",
+    closedNote: "Sunday: Closed",
     // Used by the appointment form's time-slot dropdown (24hr, half-open ranges)
     sessions: [
-      { startHour: 10, endHour: 13 }, // 10:00 AM – 1:00 PM
-      { startHour: 15, endHour: 19 }, // 3:00 PM – 7:00 PM
+      { startHour: 10, endHour: 14 }, // 10:00 AM – 2:00 PM
+      { startHour: 17, endHour: 20 }, // 5:00 PM – 8:00 PM
     ],
   },
- 
-  // Hero section stat strip
+
+  // Public doctor profiles list 37–38 years of experience; 37+ is used
+  // conservatively. Confirm the exact figure with the clinic before launch.
   stats: [
-    { value: "10+", label: "Years in practice" },
-    { value: "5,000+", label: "Patients treated" },
-    { value: "4.9", label: "Average rating" },
+    { value: "37+", label: "Years of experience" },
+    { value: "MDS", label: "Prosthodontics" },
   ],
 } as const;
- 
+
 /* ---------------------------------------------------------------------
  * Small helpers built from the config above — no need to edit these.
  * ------------------------------------------------------------------- */
- 
+
 export const phoneLink = `tel:+${clinic.contact.phoneDigits}`;
- 
-export const mailtoLink = `mailto:${clinic.contact.email}`;
- 
+
+export const mailtoLink = clinic.contact.email
+  ? `mailto:${clinic.contact.email}`
+  : "";
+
 export function whatsappLink(message?: string) {
   const base = `https://wa.me/${clinic.contact.phoneDigits}`;
   return message ? `${base}?text=${encodeURIComponent(message)}` : base;

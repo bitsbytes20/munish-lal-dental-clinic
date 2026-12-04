@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Reveal from "@/components/ui/reveal";
 import Container from "@/components/ui/container";
-import { clinic } from "@/data/clinic";
+import { clinic } from "../../data/clinic";
 
 import {
   Award,
@@ -82,7 +82,7 @@ export default function About() {
               <div className="flex items-center gap-4 rounded-2xl border border-black/5 bg-white p-4 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
                 <CheckCircle2 className="h-6 w-6 text-[var(--teal)]" />
                 <span className="font-medium text-gray-700">
-                  10+ Years of Clinical Experience
+                  37+ Years of Clinical Experience
                 </span>
               </div>
 

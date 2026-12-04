@@ -12,7 +12,7 @@ import Container from "@/components/ui/container";
 const features = [
   {
     icon: Award,
-    title: "10+ Years Experience",
+    title: "37+ Years Experience",
     description:
       "Providing trusted dental care with years of clinical expertise and patient satisfaction.",
   },

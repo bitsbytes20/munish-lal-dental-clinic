@@ -15,34 +15,41 @@ const spaceGrotesk = Space_Grotesk({
   variable: "--font-heading",
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL("https://shubhradentalcare.vercel.app"),
+// Use the actual Vercel deployment URL automatically. Set
+// NEXT_PUBLIC_SITE_URL in Vercel later when the client gets a custom domain.
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_URL
+    ? `https://${process.env.VERCEL_URL}`
+    : "http://localhost:3000");
 
+export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+
+  // This is the title shown in the browser tab and search previews.
   title: {
-    default: "Dr. Shubhra Dental Care | Dentist in Bareilly",
-    template: "%s | Dr. Shubhra Dental Care",
+    default: "Dr. Swatantra's Dental Care | Dentist in Moradabad",
+    template: "%s | Dr. Swatantra's Dental Care",
   },
 
   description:
-    "Advanced dental care in Bareilly including dental implants, root canal treatment, teeth whitening, braces, pediatric dentistry and cosmetic dentistry.",
+    "Dental care in Moradabad with Dr. Swatantra Agarwal. Explore dental implants, root canal treatment, crowns and bridges, orthodontics and other dental services.",
 
   keywords: [
-    "Dentist in Bareilly",
-    "Dental Clinic Bareilly",
-    "Dr Shubhra Dental Care",
-    "Root Canal Bareilly",
-    "Dental Implants Bareilly",
-    "Teeth Whitening",
-    "Braces",
-    "Pediatric Dentist",
-    "Cosmetic Dentistry",
+    "Dentist in Moradabad",
+    "Dental Clinic in Moradabad",
+    "Dr. Swatantra's Dental Care",
+    "Dr. Swatantra Agarwal",
+    "Dental Implants Moradabad",
+    "Root Canal Treatment Moradabad",
+    "Crowns and Bridges Moradabad",
+    "Orthodontics Moradabad",
+    "Dental Care Moradabad",
   ],
 
-  authors: [{ name: "Dr. Shubhra Dental Care" }],
-
-  creator: "Dr. Shubhra Dental Care",
-
-  publisher: "Dr. Shubhra Dental Care",
+  authors: [{ name: "Dr. Swatantra's Dental Care" }],
+  creator: "Dr. Swatantra's Dental Care",
+  publisher: "Dr. Swatantra's Dental Care",
 
   alternates: {
     canonical: "/",
@@ -51,39 +58,32 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
-    url: "https://shubhradentalcare.vercel.app",
-    siteName: "Dr. Shubhra Dental Care",
-
-    title: "Dr. Shubhra Dental Care | Trusted Dentist in Bareilly",
-
+    url: "/",
+    siteName: "Dr. Swatantra's Dental Care",
+    title: "Dr. Swatantra's Dental Care | Dentist in Moradabad",
     description:
-      "Providing advanced, ethical and compassionate dental care in Bareilly. Book your appointment today.",
-
+      "Dental care in Moradabad with Dr. Swatantra Agarwal. Explore dental implants, root canal treatment, crowns and bridges, orthodontics and other dental services.",
     images: [
       {
         url: "/og-image.jpg",
         width: 1200,
         height: 630,
-        alt: "Dr. Shubhra Dental Care",
+        alt: "Dr. Swatantra's Dental Care, Moradabad",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-
-    title: "Dr. Shubhra Dental Care",
-
+    title: "Dr. Swatantra's Dental Care | Dentist in Moradabad",
     description:
-      "Trusted Dental Clinic in Bareilly for complete family dental care.",
-
+      "Dental care in Moradabad with Dr. Swatantra Agarwal.",
     images: ["/og-image.jpg"],
   },
 
   robots: {
     index: true,
     follow: true,
-
     googleBot: {
       index: true,
       follow: true,
@@ -93,6 +93,7 @@ export const metadata: Metadata = {
     },
   },
 
+  // Keep the existing favicon unchanged, as requested for the clinic logo.
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
@@ -108,18 +109,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${inter.variable} ${spaceGrotesk.variable} antialiased`}>
-
-  <LocalBusinessSchema />
-
-  <Navbar />
-
-  {children}
-
-  <WhatsAppButton />
-
- 
-
-</body>
+        <LocalBusinessSchema />
+        <Navbar />
+        {children}
+        <WhatsAppButton />
+      </body>
     </html>
   );
 }
